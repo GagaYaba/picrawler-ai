@@ -1,6 +1,6 @@
 # picrawler-ai
 
-Service d'IA de PeeWee sur le PC (GTX 1050 4 Go) : reconnaissance vocale (Whisper), modèle de langage quantifié, synthèse vocale (Piper) ; API de secours à coût plafonné. Implémente `AIPort` du backend.
+Service d'IA de PiWee sur le PC (GTX 1050 4 Go) : reconnaissance vocale (Whisper), modèle de langage quantifié, synthèse vocale (Piper) ; API de secours à coût plafonné. Implémente `AIPort` du backend.
 
 Règles :
 - Tests avec IA simulée en CI ; aucun appel réseau payant dans les tests.
