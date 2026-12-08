@@ -1,6 +1,6 @@
 # picrawler-ai
 
-Service d'IA de PeeWee, robot compagnon à domicile construit sur le SunFounder PiCrawler. Il tourne sur le PC, sur le même réseau que le robot, et implémente l'interface `AIPort` de [picrawler-backend](https://github.com/GagaYaba/picrawler-backend). Dépôt du projet : [picrawler-control](https://github.com/GagaYaba/picrawler-control).
+Service d'IA de PiWee, robot compagnon à domicile construit sur le SunFounder PiCrawler. Il tourne sur le PC, sur le même réseau que le robot, et implémente l'interface `AIPort` de [picrawler-backend](https://github.com/GagaYaba/picrawler-backend). Dépôt du projet : [picrawler-control](https://github.com/GagaYaba/picrawler-control).
 
 ## Rôle
 
