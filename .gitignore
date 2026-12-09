@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+# Never version models, audio or the cost ledger.
+*.gguf
+*.onnx
+*.bin
+*.wav
+ledger.json
