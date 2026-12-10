@@ -18,6 +18,8 @@ class Mode(StrEnum):
 
 
 NOT_AVAILABLE_YET = {"local", "fallback"}
+# The service has no authentication: it stays on the loopback interface (decision D-17).
+LOOPBACK_HOST = "127.0.0.1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,9 +44,15 @@ def read_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         port = int(environ.get("AI_PORT", "8765"))
     except ValueError as error:
         raise ConfigError("AI_PORT must be a number") from error
+    host = environ.get("AI_HOST", LOOPBACK_HOST).strip()
+    if host != LOOPBACK_HOST:
+        raise ConfigError(
+            f"AI_HOST={host!r} is refused: the service has no authentication and only "
+            f"listens on {LOOPBACK_HOST}"
+        )
     zone_name = environ.get("AI_TIMEZONE", "").strip()
     try:
         zone = ZoneInfo(zone_name) if zone_name else None
     except (ZoneInfoNotFoundError, ValueError) as error:
         raise ConfigError(f"AI_TIMEZONE={zone_name!r} is not a known time zone") from error
-    return Settings(mode, environ.get("AI_HOST", "127.0.0.1").strip(), port, zone)
+    return Settings(mode, host, port, zone)

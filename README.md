@@ -34,7 +34,7 @@ python -m picrawler_ai.server
 - `POST /v1/respond` : une demande à la fois (409 sinon). Corps : `text` ou `audio_pcm_base64` et `sample_rate_hz`, plus `deadline_s`.
 - `POST /v1/cancel` : interrompt la réponse en cours. `GET /v1/status` : état du service.
 - Chaque flux se termine par `end` (réponse complète) ou `error` (réponse échouée ou coupée, avec `truncated`). Un flux qui s'arrête sans l'un des deux est une réponse coupée : le client ne doit jamais la prendre pour une réponse finie. Le format est décrit dans `src/picrawler_ai/protocol.py`.
-- Le service écoute sur `127.0.0.1` par défaut. Une autre adresse demande d'abord une décision sur l'authentification entre le backend et le service.
+- Le service n'a pas d'authentification : il refuse de démarrer si `AI_HOST` n'est pas `127.0.0.1` (boucle locale, décision D-17). Le backend doit donc tourner sur la même machine que le service.
 - Aucun audio ni texte de demande n'est écrit ni journalisé.
 
 ## Mesures

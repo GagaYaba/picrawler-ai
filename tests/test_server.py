@@ -168,6 +168,12 @@ def test_unknown_values_are_refused():
         read_settings({"AI_MODE": "off", "AI_TIMEZONE": "Nowhere/City"})
 
 
+@pytest.mark.parametrize("host", ["0.0.0.0", "192.168.1.20", "localhost", "::1", ""])  # noqa: S104
+def test_any_host_but_the_loopback_address_is_refused(host):
+    with pytest.raises(ConfigError, match="no authentication"):
+        read_settings({"AI_MODE": "off", "AI_HOST": host})
+
+
 def test_defaults_are_loopback_and_the_zone_is_read():
     settings = read_settings({"AI_MODE": "fake", "AI_TIMEZONE": "Europe/Paris"})
 
