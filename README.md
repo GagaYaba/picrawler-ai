@@ -19,3 +19,24 @@ Service d'IA de PiWee, robot compagnon à domicile construit sur le SunFounder P
 ## Branches
 
 Le développement se fait sur `develop`. Les branches de travail partent de `develop` et sont fusionnées par pull request.
+
+## Service local
+
+Le service expose le pipeline (reconnaissance vocale, modèle, synthèse) en HTTP local, avec une réponse en flux NDJSON, une phrase par ligne.
+
+```
+cp .env.template .env      # AI_MODE n'a pas de valeur par défaut : fake ou off
+pip install -e ".[dev]"
+python -m picrawler_ai.server
+```
+
+- `AI_MODE=fake` : réponses scriptées, pour les essais seulement. Le statut l'indique (`"mode": "fake"`). `AI_MODE=off` : l'assistant est désactivé. `local` et `fallback` sont refusés tant qu'aucun adaptateur réel n'existe.
+- `POST /v1/respond` : une demande à la fois (409 sinon). Corps : `text` ou `audio_pcm_base64` et `sample_rate_hz`, plus `deadline_s`.
+- `POST /v1/cancel` : interrompt la réponse en cours. `GET /v1/status` : état du service.
+- Chaque flux se termine par `end` (réponse complète) ou `error` (réponse échouée ou coupée, avec `truncated`). Un flux qui s'arrête sans l'un des deux est une réponse coupée : le client ne doit jamais la prendre pour une réponse finie. Le format est décrit dans `src/picrawler_ai/protocol.py`.
+- Le service n'a pas d'authentification : il refuse de démarrer si `AI_HOST` n'est pas `127.0.0.1` (boucle locale, décision D-17). Le backend doit donc tourner sur la même machine que le service.
+- Aucun audio ni texte de demande n'est écrit ni journalisé.
+
+## Mesures
+
+`tools/bench/bench.py` produit les fichiers CSV bruts des mesures sur le PC (mémoire, délais, taux d'erreur de mots, fiabilité de la ligne d'émotion, délai de bout en bout). Le protocole est dans l'en-tête du script. Il se lance à la main, jamais en CI.
